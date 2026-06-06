@@ -1,0 +1,11 @@
+{
+    "name": "",
+    "subscribe": false,
+    "electroscoter": [
+        "Sile Scooter",
+        "25 km/h",
+        "Maximum distance : 75 km"
+    ],
+    "rent": false,
+    "balance": 930
+}

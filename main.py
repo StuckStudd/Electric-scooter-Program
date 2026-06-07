@@ -17,24 +17,28 @@ print(Fore.GREEN + "Welcome to Electro Sile!" + Style.RESET_ALL)
 time.sleep(2.5)
 clear_console()
 
-print("What is your name?")
+if data['name'] == "":
+    print("What is your name?")
 
-reg_name = input("-->> ")
+    reg_name = input("-->> ")
 
-data['name'] = reg_name
-save_data()
-clear_console()
-print(f"{data['name']} <<-- Welcome to Electro Sile. ")
-time.sleep(1.99)
+    data['name'] = reg_name
+    save_data()
+    clear_console()
+    print(f"{data['name']} <<-- Welcome to Electro Sile. ")
+    time.sleep(1.99)
 
-clear_console()
+    clear_console()
 
 while True:
     clear_console()
-    print(f"Balance : {data['balance']}")
+    print(Fore.GREEN + f"Balance : {data['balance']}" + Style.RESET_ALL)
+    print(f"Subscribe : {data['subscribe']}")
+    print("==========================")
     print("[1] Rent an electric scooter")
     print("[2] Top up your balance")
     print("[3] Terminate the lease")
+    print("[4] Get subscribe on Electro Sile")
 
     rent = input("-->> ")
 
@@ -69,6 +73,22 @@ while True:
         time.sleep(2)
         continue
 
+    elif rent == "4":
+        if data['subscribe']:
+            print(Fore.YELLOW + "You already have a subscription!" + Style.RESET_ALL)
+            time.sleep(2)
+
+        elif data['balance'] >= 15:
+            data['balance'] -= 15
+            data['subscribe'] = True
+            save_data()
+
+            print(Fore.GREEN + "Subscription activated!" + Style.RESET_ALL)
+            time.sleep(2)
+
+        else:
+            print(Fore.RED + "You don't have enough money." + Style.RESET_ALL)
+            time.sleep(2)
         
 
         

@@ -5,7 +5,7 @@
         "Maximum distance : 75 km"
     ],
     "name": "",
-    "rent": true,
-    "subscribe": true,
-    "balance": 435
+    "rent": false,
+    "subscribe": false,
+    "balance": 0
 }

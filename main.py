@@ -13,6 +13,9 @@ def save_data():
 def clear_console():
     os.system('cls' if os.name == 'nt' else 'clear')
 
+def check_working():
+    print("Working")
+
 print(Fore.GREEN + "Welcome to Electro Sile!" + Style.RESET_ALL)
 time.sleep(2.5)
 clear_console()
@@ -20,7 +23,49 @@ clear_console()
 if data['name'] == "":
     print("What is your name?")
 
+    
+
     reg_name = input("-->> ")
+
+    data['name'] = reg_name
+    save_data()
+    
+    if reg_name == "admin":
+        data['name'] = reg_name
+        save_data()
+        
+        while True:
+            print("to get all command !help")
+            admin_cmd = input("-->> ").lower().strip()
+
+            if admin_cmd == "!help":
+                clear_console()
+                print("!money")
+                print("!get_subscribe")
+                print("!back")
+
+                time.sleep(10)
+                clear_console()
+
+                continue
+
+            elif admin_cmd == "!money":
+                print("How much?")
+                set_money = input("-->> ")
+
+                set_money = int(input("-->> "))
+                data['balance'] += set_money
+                save_data()
+                continue
+
+            elif admin_cmd == "!get_subscribe":
+                data['subscribe'] = True
+                save_data()
+                continue
+            
+            elif admin_cmd == "!back":
+                break
+
 
     data['name'] = reg_name
     save_data()
